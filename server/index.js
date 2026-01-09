@@ -8,14 +8,27 @@ const admin = require('firebase-admin');
 /*                            Firebase Admin Setup                            */
 /* -------------------------------------------------------------------------- */
 if (admin.apps.length === 0) {
+    let serviceAccount;
     try {
-        const serviceAccount = require('./task-515f0-firebase-adminsdk-fbsvc-a7cfea51fa.json');
+        // Try loading from file (Local dev)
+        serviceAccount = require('./task-515f0-firebase-adminsdk-fbsvc-a7cfea51fa.json');
+    } catch (e) {
+        // Try loading from Env Var (Production/Render)
+        if (process.env.FIREBASE_SERVICE_ACCOUNT) {
+            try {
+                serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+            } catch (parseError) {
+                console.error("Error parsing FIREBASE_SERVICE_ACCOUNT:", parseError);
+            }
+        }
+    }
+
+    if (serviceAccount) {
         admin.initializeApp({
             credential: admin.credential.cert(serviceAccount)
         });
-
-    } catch (e) {
-        console.warn("WARNING: serviceAccountKey.json not found. Token verification will fail.");
+    } else {
+        console.warn("WARNING: No service account found. Firebase Admin may fail.");
         admin.initializeApp();
     }
 }
