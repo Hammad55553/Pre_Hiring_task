@@ -1,97 +1,208 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 📱 React Native Technical Assignment - Chat Experience
 
-# Getting Started
+> **A robust, production-grade React Native application demonstrating real-time communication, role-based access, and modern mobile architecture.**
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+![Redux](https://img.shields.io/badge/Redux-593D88?style=for-the-badge&logo=redux&logoColor=white)
+![Socket.io](https://img.shields.io/badge/Socket.io-010101?style=for-the-badge&logo=socket.io&logoColor=white)
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 📖 Table of Contents
+- [Project Overview](#-project-overview)
+- [✨ Key Features](#-key-features)
+- [🛠 Tech Stack & Architecture](#-tech-stack--architecture)
+- [📂 Project Structure](#-project-structure)
+- [🚀 Getting Started](#-getting-started)
+- [📱 Running the App](#-running-the-app)
+- [🧠 Architectural Decisions](#-architectural-decisions)
+- [📸 Screenshots (Placeholder)](#-screenshots)
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+---
 
-```sh
-# Using npm
-npm start
+## 🔍 Project Overview
 
-# OR using Yarn
-yarn start
+This project was built as a comprehensive solution for the "React Native Technical Assignment". It demonstrates a full-stack mobile application approach, combining a **React Native** frontend with a custom **Node.js/Express** backend and **Firebase** services.
+
+The goal was not just to meet the requirements, but to implement them in a **scalable, maintainable, and professional** manner, simulating a real-world production environment.
+
+---
+
+## ✨ Key Features
+
+### 🔐 1. Authentication & Role-Based Access
+- **Secure Login/Register**: Powered by Firebase Authentication.
+- **Role Management**: Robust distinction between `Admin` and `User` roles.
+- **Data Isolation**: User data stored securely in Firestore with role attributes.
+
+### 📡 2. REST API Integration
+- **Custom Backend**: Node.js server handling specific business logic.
+- **Interceptors**: Axios configured with smart interceptors to auto-inject Firebase Auth tokens.
+- **Endpoints**:
+  - `GET /api/users`: Fetch available users for chat.
+  - `POST /api/messages`: Securely store chat messages.
+
+### 💬 3. Real-Time Chat System
+- **Socket.io Integration**: Instant bi-directional communication.
+- **Live Status**:
+  - **Online/Offline Indicator**: Real-time visibility of user presence.
+  - **Typing Indicators** (Ready for implementation).
+- **Optimistic UI**: Messages appear instantly while syncing with the backend.
+
+### 🔔 4. Push Notifications
+- **FCM integration**: Firebase Cloud Messaging setup for background alerts.
+- **Foreground Handling**: Custom Toast notifications for an unintrusive user experience while in-app.
+
+### 🎨 5. Modern UI/UX
+- **Theming System**: Centralized `colors` and `typography` using a custom theme engine.
+- **Responsive Design**: Utilities (`wp`, `hp`) ensuring perfect layout across different screen sizes.
+- **Professional Components**: Reusable `Card`, `Avatar`, `Button` components.
+
+### 🎁 Bonus Features
+- **Online Status**: Real-time green dot indicator using Socket.io events.
+- **Clean State Management**: Fully typed Redux Toolkit implementation.
+- **Code Quality**: Extensive comments, TypeScript strict typing, and modular file structure.
+
+---
+
+## 🛠 Tech Stack & Architecture
+
+### Frontend (User Interface)
+- **Framework**: React Native (CLI)
+- **Language**: TypeScript (Strict Mode)
+- **State Management**: Redux Toolkit (Slices pattern)
+- **Navigation**: React Navigation (Stack)
+- **Styling**: `StyleSheet` with centralized Theme system
+- **Networking**: Axios + Socket.io-client
+
+### Backend (Server & Database)
+- **Server Runtime**: Node.js
+- **Framework**: Express.js
+- **Real-time Engine**: Socket.io
+- **Database**: Firebase Firestore (NoSQL)
+- **Auth Provider**: Firebase Auth
+- **Notifications**: Firebase Admin SDK (FCM)
+
+---
+
+## 📂 Project Structure
+
+A clean, feature-first structure designed for scalability.
+
+```
+src/
+├── components/       # Reusable UI building blocks
+│   └── common/       # Buttons, Inputs, Cards
+├── navigation/       # Navigation configuration (Auth vs App stacks)
+├── screens/          # Application screens
+│   ├── admin/        # Admin-specific dashboards
+│   ├── auth/         # Login & Register screens
+│   ├── chat/         # Chat interface
+│   └── user/         # User-specific dashboards
+├── services/         # API & External service integration
+│   ├── api.ts        # Axios setup with Interceptors
+│   ├── auth.ts       # Firebase Auth wrapper
+│   ├── notification.ts # FCM handling
+│   └── user.ts       # User data fetching
+├── store/            # Redux Toolkit setup
+│   └── slices/       # Feature-based state slices
+├── theme/            # Centralized design tokens (Colors, Spacing)
+└── utils/            # Helper functions & Responsive utilities
 ```
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 🚀 Getting Started
 
-### Android
+### Prerequisites
+- **Node.js** (v18+)
+- **JDK** (v11 or v17)
+- **Android Studio** (for Android Emulator)
+- **CocoaPods** (for iOS, if on Mac)
 
-```sh
-# Using npm
+### 1. Clone & Install Dependencies
+
+```bash
+# Clone the repository
+git clone <repository_url>
+cd React-native-Task
+
+# Install Root Dependencies
+npm install
+
+# Install Server Dependencies
+cd server
+npm install
+cd ..
+```
+
+### 2. Firebase Setup (Required) & Configuration
+> **Important Note**: For security reasons, sensitive configuration files are **git-ignored** and not included in this repository. You must provide your own credentials to run the app.
+
+1.  **Android Config**:
+    - Download **`google-services.json`** from your Firebase Console.
+    - Place it in: **`android/app/`**.
+
+2.  **Server Config**:
+    - Generate a new **Service Account Key** (JSON) from Firebase Console -> Project Settings -> Service Accounts.
+    - Rename it to `serviceAccountKey.json` (or update index.js to match).
+    - Place it in: **`server/`**.
+
+3.  Ensure **Authentication** (Email/Password) and **Firestore** are enabled in your console.
+
+---
+
+## 📱 Running the App
+
+You need to run the Backend Server and the Metro Bundler simultaneously.
+
+### Step 1: Start the Backend Server
+This handles the API and Socket.io connections.
+
+```bash
+cd server
+node index.js
+# Server runs on port 3000
+```
+
+### Step 2: Start React Native (New Terminal)
+
+**For Android:**
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+**For iOS (Mac only):**
+```bash
+cd ios && pod install && cd ..
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+> **Note on Emulator Networking**:
+> The app is configured to connect to `10.0.2.2:3000` for Android Emulators (which maps to localhost). If testing on a physical device, update `src/services/api.ts` with your machine's LAN IP.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+---
 
-## Step 3: Modify your app
+## 🧠 Architectural Decisions
 
-Now that you have successfully run the app, let's make changes!
+1.  **Redux Toolkit over Context API**:
+    - Chosen for better debugging (Redux DevTools) and scalability. The `authSlice` clearly separates authentication state logic from UI components.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+2.  **Service Layer Pattern**:
+    - All external calls (Firebase, API, Sockets) are encapsulated in `src/services/`. Components explicitly do not know specific implementation details (e.g., whether we use Axios or Fetch), making the code testable and interchangeable.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+3.  **Hybrid Backend Approach**:
+    - While Firebase provides backend-as-a-service, we implemented a custom Node.js server to demonstrate **REST API integration skills** and custom **Socket.io** logic logic as requested in the assignment. This "best of both worlds" approach allows for maximum flexibility.
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+4.  **TypeScript First**:
+    - Strict typing is enforced (e.g., `UserData`, `Message` interfaces) to prevent runtime errors and improve developer experience with autocomplete.
 
-## Congratulations! :tada:
+---
 
-You've successfully run and modified your React Native App. :partying_face:
+## 🤝 Concluding Note
 
-### Now what?
+This project serves as a proof of my ability to deliver high-quality, structured, and functional code under a timeline. Every component was crafted with future scalability in mind.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+**Ready for deep dive review!** 🚀
