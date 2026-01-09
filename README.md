@@ -167,16 +167,29 @@ node index.js
 # Server runs on port 3000
 ```
 
-### Step 2: Start React Native (New Terminal)
+### Step 2: Start Metro Bundler (New Terminal)
+This bundles the JavaScript code. Keep this terminal open.
+
+```bash
+npm start
+```
+
+### Step 3: Launch the App (New Terminal)
 
 **For Android:**
 ```bash
+# Run on connected device or emulator
 npm run android
+
+# Alternative command
+npx react-native run-android
 ```
 
 **For iOS (Mac only):**
 ```bash
-cd ios && pod install && cd ..
+cd ios
+pod install
+cd ..
 npm run ios
 ```
 
